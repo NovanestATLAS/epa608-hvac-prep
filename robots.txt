@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://novanestatlas.github.io/epa608-hvac-prep/sitemap.xml
