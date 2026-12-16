@@ -8,7 +8,16 @@ An independent, mobile-friendly study website for people preparing for U.S. EPA 
 - Responsive, static HTML/CSS/JavaScript; no build step or framework required
 - Links to official EPA certification information
 
-## Study guides\n- Certification types overview\n- Core, Type I, Type II and Type III study guides\n- Exam format, passing score and proctoring guide\n- EPA Section 608 versus Section 609 comparison\n- Exam format, passing scores, proctoring and certification-provider guide\n\n- About page with editorial standards and correction process\n- Official EPA source library\n\n## Run locally
+## Study guides
+- Certification types overview
+- Core, Type I, Type II and Type III study guides
+- Exam format, passing score and proctoring guide
+- EPA Section 608 versus Section 609 comparison
+
+- About page with editorial standards and correction process
+- Official EPA source library
+
+## Run locally
 Open `index.html` in a browser, or serve this folder with any static web server.
 
 ## GitHub Pages
