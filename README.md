@@ -8,7 +8,7 @@ An independent, mobile-friendly study website for people preparing for U.S. EPA 
 - Responsive, static HTML/CSS/JavaScript; no build step or framework required
 - Links to official EPA certification information
 
-## Run locally
+## Study guides\n- Certification types overview\n- Core, Type I, Type II and Type III study guides\n- Exam format, passing scores, proctoring and certification-provider guide\n\n## Run locally
 Open `index.html` in a browser, or serve this folder with any static web server.
 
 ## GitHub Pages
