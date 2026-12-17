@@ -83,3 +83,5 @@ $("readQ").onclick=()=>{let q=questions[pos];speak(q.q+". "+q.a.map((a,i)=>"Opti
 $("leave").onclick=()=>{clearInterval(clock);page("home")};$("reviewMissed").onclick=()=>start("Universal","mistakes");$("reviewSaved").onclick=()=>start("Universal","saved");$("reviewMastered").onclick=()=>start("Universal","mastered");
 document.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>start(b.dataset.start,b.dataset.mode||"practice"));document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
 $("reset").onclick=()=>{if(confirm("Clear saved progress on this device?")){state={...blank};persist();lists()}};$("toHome").onclick=()=>page("home");$("toReview").onclick=()=>page("review");dashboard();
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
