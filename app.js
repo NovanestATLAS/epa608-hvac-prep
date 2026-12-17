@@ -70,8 +70,38 @@ $("sessionType").textContent=sec.toUpperCase();$("timerBox").classList.toggle("o
 clearInterval(clock);if(remaining){time();clock=setInterval(()=>{remaining--;time();if(remaining<=0)finish(true)},1000)}
 }
 function time(){$("timer").textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0")}
-function draw(){let q=questions[pos];if(!q){finish(false);return} $("qNum").textContent="QUESTION "+(pos+1)+" OF "+questions.length;$("qType").textContent=q.type;$("qText").textContent=q.q;$("bar").style.width=pos/questions.length*100+"%";$("choices").innerHTML="";$("explain").className="off";$("next").disabled=true;$("next").textContent=pos===questions.length-1?"See results":"Next question";$("savedToggle").textContent=state.saved.includes(q.q)?"★ Saved":"☆ Save";
-q.a.forEach((a,i)=>{let b=document.createElement("button");b.className="choice";b.innerHTML='<b>'+String.fromCharCode(65+i)+'</b><span>'+safe(a)+'</span>';b.onclick=()=>answer(i);$("choices").appendChild(b)});if(answers[pos]!==undefined){let chosen=answers[pos];[...$("choices").children].forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");if(i===chosen&&chosen!==q.c)b.classList.add("incorrect")});$("explain").className="explain "+(chosen===q.c?"good":"bad");$("explain").innerHTML="<strong>"+(chosen===q.c?"Correct!":"Not quite — review this.")+"</strong><p>"+safe(q.e)+"</p>"+(q.src?"<small>Reference: "+safe(q.src)+"</small>":"");$("next").disabled=false}renderMap();$("scoreNow").textContent=good+" correct · "+bad+" missed"}
+function draw(){
+let q=questions[pos];if(!q){finish(false);return}
+$("qNum").textContent="QUESTION "+(pos+1)+" OF "+questions.length;
+$("qType").textContent=q.type;
+$("qText").textContent=q.q;
+$("bar").style.width=pos/questions.length*100+"%";
+const choiceBox=$("choices");
+choiceBox.className="answer-choices";
+choiceBox.style.cssText="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:16px 0;visibility:visible;opacity:1";
+choiceBox.replaceChildren();
+$("explain").className="off";
+$("next").disabled=true;
+$("next").textContent=pos===questions.length-1?"See results":"Next question";
+$("savedToggle").textContent=state.saved.includes(q.q)?"★ Saved":"☆ Save";
+q.a.forEach((a,i)=>{
+ const b=document.createElement("button");
+ b.type="button";b.className="choice answer-choice";
+ b.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;width:100%;min-height:54px;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:2px solid #cbd6df;border-radius:12px;background:#fff;color:#1c2d40;font-size:16px;line-height:1.4;white-space:normal;cursor:pointer";
+ const letter=document.createElement("b");letter.textContent=String.fromCharCode(65+i);
+ letter.style.cssText="flex:0 0 30px;height:30px;border-radius:50%;background:#edf3f7;display:grid;place-items:center";
+ const label=document.createElement("span");label.textContent=a;label.style.cssText="display:block;flex:1;min-width:0";
+ b.append(letter,label);b.onclick=()=>answer(i);choiceBox.appendChild(b);
+});
+if(answers[pos]!==undefined){
+ const chosen=answers[pos];
+ [...choiceBox.children].forEach((b,i)=>{b.disabled=true;b.style.cursor="default";if(i===q.c){b.style.background="#e9f7ee";b.style.borderColor="#27834d"}if(i===chosen&&chosen!==q.c){b.style.background="#fff0ef";b.style.borderColor="#c84c45"}});
+ $("explain").className="explain "+(chosen===q.c?"good":"bad");
+ $("explain").innerHTML="<strong>"+(chosen===q.c?"Correct!":"Not quite — review this.")+"</strong><p>"+safe(q.e)+"</p>"+(q.src?"<small>Reference: "+safe(q.src)+"</small>":"");
+ $("next").disabled=false;
+}
+renderMap();$("scoreNow").textContent=good+" correct · "+bad+" missed";
+}
 function answer(n){if(answers[pos]!==undefined)return;let q=questions[pos],ok=n===q.c;answers[pos]=n;good=answers.filter((v,i)=>v!==undefined&&v===questions[i].c).length;bad=answers.filter((v,i)=>v!==undefined&&v!==questions[i].c).length;state.attempts.push({ok,type:q.type,at:Date.now()});if(state.attempts.length>500)state.attempts=state.attempts.slice(-500);
 if(ok){state.missed=state.missed.filter(x=>x!==q.q);if(!state.mastered.includes(q.q))state.mastered.push(q.q)}else{if(!state.missed.includes(q.q))state.missed.push(q.q);state.mastered=state.mastered.filter(x=>x!==q.q)}
 [...$("choices").children].forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");if(i===n&&!ok)b.classList.add("incorrect")});
