@@ -1,34 +1,34 @@
-# EPA 608 HVAC Prep
+# EPA 608 HVAC Exam Trainer
 
-An independent, mobile-friendly study website for people preparing for U.S. EPA Section 608 technician certification.
+An independent, mobile-friendly EPA Section 608 study companion.
 
-## Current features
-- Core, Type I, Type II, Type III and Universal practice modes
-- 49 original multiple-choice study questions with immediate feedback and explanations, including clickable links to EPA test-topic guidance
-- Responsive, static HTML/CSS/JavaScript; no build step or framework required
-- Links to official EPA certification information
-
-## Study guides
-- Certification types overview
-- Core, Type I, Type II and Type III study guides
-- Exam format, passing score and proctoring guide
-- EPA Section 608 versus Section 609 comparison
-
-- About page with editorial standards and correction process
-- Official EPA source library
-
-## Run locally
-Open `index.html` in a browser, or serve this folder with any static web server.
+## Current trainer features
+- Core, Type I, Type II, Type III and mixed Universal practice
+- 49 original multiple-choice study questions with answer explanations (initial bank; expand after technical review)
+- Timed practice exam mode (up to 25 questions, 30-minute practice timer)
+- 10-minute practice sprint
+- Smart Review: incorrect answers are saved and removed from the missed list after a correct retry
+- Saved/bookmarked questions and mastered-question review
+- Local progress and accuracy tracking using browser storage
+- Browser text-to-speech for reading questions and explanations
+- Basic offline shell caching through a service worker
+- Responsive static HTML/CSS/JavaScript; no build step or framework required
 
 ## GitHub Pages
-In the repository, open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save. The site will be published at the GitHub Pages URL shown there.
+The site is designed for GitHub Pages. In **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/(root)`. The site should publish at the URL shown in repository settings. A service worker caches the main page and trainer script after the first successful visit.
 
-## Accuracy and scope
-The current bank contains 49 original practice questions. It is an early study aid, not a complete exam-preparation bank or a reproduction of EPA's confidential test bank. Continue expanding and reviewing it against EPA's published test topics, current regulations and certifying-organization materials before describing the resource as comprehensive preparation. Questions are original study prompts, not reproduced exam questions.
+## Important content and exam-version note
+EPA publishes the certification requirements and test-topic outlines, but says it does not provide its own study guide. ESCO Institute lists its 2026 Section 608 exam resources and a revised 10th-edition preparatory manual. The current question bank in this repository is an initial original study bank and must be audited against the current 2026 topic outline before being described as comprehensive or fully current.
+
+Do not copy proprietary exam questions or copyrighted manuals into this project without permission. Create original practice questions and explanations based on public regulatory materials, official topic outlines, and properly licensed technical references.
 
 ## Official references
 - https://www.epa.gov/section608/section-608-technician-certification-requirements
-- https://www.epa.gov/section608/certification-programs-section-608-technicians
+- https://www.epa.gov/section608/test-topics
+- https://www.epa.gov/section608/definitions-section-608-terms
+- https://www.epa.gov/section608/epas-refrigerant-management-program-questions-and-answers-section-608-certified
+- https://www.escogroup.org/Practice/Default.aspx
+- https://www.escogroup.org/shop/ItemDetail.aspx?ID=6797
 
 ## Disclaimer
-This is an independent educational resource and is not affiliated with, endorsed by, or operated by the U.S. Environmental Protection Agency. It does not guarantee certification. Always verify current requirements with EPA and your certifying organization.
+This is an independent educational resource and is not affiliated with, endorsed by, or operated by the U.S. Environmental Protection Agency or ESCO Institute. Practice results do not grant certification. Certification examinations must be taken through an EPA-approved certifying organization.
